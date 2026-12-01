@@ -3,6 +3,11 @@
 #include "chip8.h"
 #include "instructions.h"
 
+#define MASK0 0x000F
+#define MASK4 0x00F0
+#define MASK8 0x0F00
+#define MASK16 0xF000
+
 void cpu_step(struct chip8* chip8_pnt){
 	fetch();
 	decode_execute(chip8_pnt);

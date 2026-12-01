@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 struct chip8 {
-	uint16_t memory[4096];
+	uint8_t memory[4096];
 	uint16_t opcode;
 	uint8_t data_registers_v[0xF];
 	uint16_t adress_register_i;
