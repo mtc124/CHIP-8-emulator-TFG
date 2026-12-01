@@ -27,12 +27,38 @@ void instr_0NNN(struct chip8* chip8_pnt) {
 }
 
 void instr_1NNN(struct chip8* chip8_pnt){
+	/*1NNN (JMP): Salta a la direcci ´on NNN. PC = NNN.*/
+	
+	uint16_t opc = chip8_pnt->opcode;
 
+	uint16_t addr = opc & 0x0FFF;
 
+	uint16_t pc = chip8_pnt->pc;
+
+	pc = addr;
 }
 
 void instr_2NNN(struct chip8* chip8_pnt){
+	/*2NNN (JMP): Ejecuta una subrutina que empieza en la direcci ´on NNN. Guarda
+	en el PC la direcci ´on NNN. Guarda el PC actual en la pila y aumenta en una unidad
+	el SP.
+	B*/
 
+	uint16_t opc = chip8_pnt->opcode;
+
+	uint16_t addr = opc & 0x0FFF;
+
+	uint16_t stack = chip8_pnt->stack;
+
+	uint8_t sp = chip8_pnt->sp;
+
+	uint16_t pc = chip8_pnt->pc;
+
+	stack = pc;
+
+	sp += 1;
+
+	pc = addr;
 
 }
 
@@ -152,7 +178,7 @@ void instr_8XY4(struct chip8* chip8_pnt) {
 	uint8_t *v = chip8_pnt->data_registers_v;
 
 	uint16_t add=v[x]+v[y];
-	v[x]= add & 0xFF;
+	v[x]= add & 0x00FF;
 	 
 
 	if (add > 0xFF) {
@@ -174,7 +200,7 @@ void instr_8XY5(struct chip8* chip8_pnt){
 	uint8_t *v = chip8_pnt->data_registers_v;
 
 	uint16_t sub = v[x] - v[y];
-	v[x] = sub & 0xFF;
+	v[x] = sub & 0x00FF;
 
 
 	if (v[x] > v[y]) {
@@ -271,7 +297,7 @@ void instr_CXNN(struct chip8* chip8_pnt){
 
 	uint16_t opc = chip8_pnt->opcode;
 	
-	uint8_t nn= opc & 0xFF;
+	uint8_t nn= opc & 0x00FF;
 	
 	uint8_t and = rnd & nn;
 
@@ -293,7 +319,7 @@ void instr_FX07(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
 	v[x] = delay_timer;
 
@@ -309,7 +335,7 @@ void instr_FX15(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
 	delay_timer = v[x];
 
@@ -324,7 +350,7 @@ void instr_FX18(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
 	sound_timer = v[x];
 }
@@ -338,7 +364,7 @@ void instr_FX1E(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
 	i=i+v[x];
 }
@@ -355,7 +381,7 @@ void instr_FX29(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
 	i = v[x];
 }
@@ -369,9 +395,9 @@ void instr_FX33(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
-	uint16_t* mem = chip8_pnt->memory;
+	uint8_t* mem = chip8_pnt->memory;
 
 	mem[i] = v[x] / 100;
 	mem[i+1] = v[x] / 10 % 10;
@@ -387,9 +413,9 @@ void instr_FX55(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
-	uint16_t* mem = chip8_pnt->memory;
+	uint8_t* mem = chip8_pnt->memory;
 	uint16_t count=i;
 
 	for (int n=0x0; n<=x; n++){
@@ -408,9 +434,9 @@ void instr_FX65(struct chip8* chip8_pnt) {
 
 	uint8_t* v = chip8_pnt->data_registers_v;
 
-	uint8_t x = opc & 0x0F00 >> 8;
+	uint8_t x = (opc & 0x0F00) >> 8;
 
-	uint16_t* mem = chip8_pnt->memory;
+	uint8_t* mem = chip8_pnt->memory;
 	uint16_t count = i;
 
 	for (int n = 0x0; n <= x; n++) {
