@@ -48,17 +48,17 @@ void instr_2NNN(struct chip8* chip8_pnt){
 
 	uint16_t addr = opc & 0x0FFF;
 
-	uint16_t stack = chip8_pnt->stack;
+	uint16_t* stack = chip8_pnt->stack;
 
-	uint8_t sp = chip8_pnt->sp;
+	uint8_t* sp = &chip8_pnt->sp;
 
-	uint16_t pc = chip8_pnt->pc;
+	uint16_t* pc = &chip8_pnt->pc;
 
-	stack = pc;
+	stack[*sp] = *pc;
 
 	sp += 1;
-
-	pc = addr;
+	
+	*pc = addr;
 
 }
 
@@ -288,7 +288,30 @@ void instr_ANNN(struct chip8* chip8_pnt) {
 	i = inm;
 }
 
-void instr_BNNN(struct chip8* chip8_pnt); //22 -
+void instr_BNNN(struct chip8* chip8_pnt){
+	/*BNNN (JMP): Salta a la direcci ´on NNN + V0. Guarda en el PC la direcci ´on NNN
+	+ valor de V0. Guarda el PC actual en la pila y aumenta el SP*/
+
+	uint16_t opc = chip8_pnt->opcode;
+
+	uint16_t* v = chip8_pnt->data_registers_v;
+	
+	uint16_t addr = (opc & 0x0FFF) + v[0];
+
+	uint16_t* pc = &chip8_pnt->pc;
+
+	uint8_t* sp = &chip8_pnt->sp;
+
+	uint16_t* stack = chip8_pnt->stack;
+
+	stack[*sp] = *pc;
+
+	*sp += 1;
+
+	*pc = addr;
+
+}
+
 void instr_CXNN(struct chip8* chip8_pnt){
 	/*CXNN (RND): VX = n ´umero aleatorio (entre 0 y 255) AND NN.*/
 	

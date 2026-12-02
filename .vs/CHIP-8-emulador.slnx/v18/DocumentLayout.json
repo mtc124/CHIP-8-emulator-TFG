@@ -47,8 +47,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-11-17T13:44:28.541Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -84,8 +83,7 @@
               "RelativeToolTip": "CHIP-8-emulador\\instructions.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-18T10:27:35.738Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:27:35.738Z"
             },
             {
               "$type": "Document",
@@ -95,7 +93,7 @@
               "RelativeDocumentMoniker": "CHIP-8-emulador\\instructions.c",
               "ToolTip": "C:\\Users\\torch\\OneDrive\\Desktop\\EL_CHIP_8\\CHIP-8-emulator\\CHIP-8-emulador\\CHIP-8-emulador\\instructions.c",
               "RelativeToolTip": "CHIP-8-emulador\\instructions.c",
-              "ViewState": "AgIAACUAAAAAAAAAAAAYwDgAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-11-17T20:52:15.886Z",
               "EditorCaption": ""
